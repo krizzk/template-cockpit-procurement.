@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /*
+    Premium enterprise palette.
+    80-90% neutral. Brand colors used only for emphasis:
+    Primary #E6551C (action / focus), Secondary #1F436C (structure / depth).
+  */
+  --color-background: #f7f7f8;
+  --color-foreground: #18181b;
+  --color-card: #ffffff;
+  --color-card-foreground: #18181b;
+  --color-muted: #f1f1f2;
+  --color-muted-foreground: #71717a;
+  --color-border: #e4e4e7;
+  --color-input: #ffffff;
+  --color-primary: #E6551C;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #1F436C;
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #E6551C;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #b91c1c;
+  --color-success: #15803d;
+  --color-warning: #a16207;
+  --color-info: #1F436C;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-background: #101012;
+  --color-foreground: #f4f4f5;
+  --color-card: #18181b;
+  --color-card-foreground: #f4f4f5;
+  --color-muted: #232326;
+  --color-muted-foreground: #9f9fa8;
+  --color-border: #2a2a2e;
+  --color-input: #18181b;
+  --color-primary: #f0662e;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #3d6aa3;
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #f0662e;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-info: #7ba3d4;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  @apply bg-background;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* Transitions */
+@layer utilities {
+  .transition-smooth {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .transition-smooth-slower {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-2 ring-offset-2 ring-primary ring-offset-background;
+  }
+}
+
+/* Animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.25s ease-out;
+  }
+}
